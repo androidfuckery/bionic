@@ -72,6 +72,8 @@ DEFINE_IFUNC_FOR(memcpy) {
     RETURN_FUNC(memcpy_func_t, __memmove_aarch64_mops);
   } else if (__bionic_is_oryon(arg->_hwcap)) {
     RETURN_FUNC(memcpy_func_t, __memcpy_aarch64_nt);
+  } else if (arg->_hwcap & HWCAP_SVE) {
+    RETURN_FUNC(memcpy_func_t, __memcpy_aarch64_sve);
   } else if (arg->_hwcap & HWCAP_ASIMD) {
     RETURN_FUNC(memcpy_func_t, __memcpy_aarch64_simd);
   } else {
@@ -85,6 +87,8 @@ DEFINE_IFUNC_FOR(memmove) {
     RETURN_FUNC(memmove_func_t, __memmove_aarch64_mops);
   } else if (__bionic_is_oryon(arg->_hwcap)) {
     RETURN_FUNC(memmove_func_t, __memmove_aarch64_nt);
+  } else if (arg->_hwcap & HWCAP_SVE) {
+    RETURN_FUNC(memmove_func_t, __memmove_aarch64_sve);
   } else if (arg->_hwcap & HWCAP_ASIMD) {
     RETURN_FUNC(memmove_func_t, __memmove_aarch64_simd);
   } else {
@@ -103,6 +107,8 @@ DEFINE_IFUNC_FOR(memset) {
     RETURN_FUNC(memset_func_t, __memset_aarch64_mops);
   } else if (__bionic_is_oryon(arg->_hwcap)) {
     RETURN_FUNC(memset_func_t, __memset_aarch64_nt);
+  } else if (arg->_hwcap & HWCAP_SVE) {
+    RETURN_FUNC(memset_func_t, __memset_aarch64_sve);
   } else {
     RETURN_FUNC(memset_func_t, __memset_aarch64);
   }
