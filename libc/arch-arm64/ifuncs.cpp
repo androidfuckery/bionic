@@ -55,6 +55,8 @@ extern "C" {
 DEFINE_IFUNC_FOR(memchr) {
   if (arg->_hwcap2 & HWCAP2_MTE) {
     RETURN_FUNC(memchr_func_t, __memchr_aarch64_mte);
+  } else if (arg->_hwcap2 & HWCAP2_SVE2) {
+    RETURN_FUNC(memchr_func_t, __memchr_aarch64_sve2);
   } else {
     RETURN_FUNC(memchr_func_t, __memchr_aarch64);
   }
@@ -62,8 +64,11 @@ DEFINE_IFUNC_FOR(memchr) {
 MEMCHR_SHIM()
 
 DEFINE_IFUNC_FOR(memcmp) {
-  // TODO: enable the SVE version.
-  RETURN_FUNC(memcmp_func_t, __memcmp_aarch64);
+  if (arg->_hwcap2 & HWCAP2_SVE2) {
+    RETURN_FUNC(memcmp_func_t, __memcmp_aarch64_sve2);
+  } else {
+    RETURN_FUNC(memcmp_func_t, __memcmp_aarch64);
+  }
 }
 MEMCMP_SHIM()
 
@@ -124,6 +129,8 @@ STPCPY_SHIM()
 DEFINE_IFUNC_FOR(strchr) {
   if (arg->_hwcap2 & HWCAP2_MTE) {
     RETURN_FUNC(strchr_func_t, __strchr_aarch64_mte);
+  } else if (arg->_hwcap2 & HWCAP2_SVE2) {
+    RETURN_FUNC(strchr_func_t, __strchr_aarch64_sve2);
   } else {
     RETURN_FUNC(strchr_func_t, __strchr_aarch64);
   }
@@ -133,6 +140,8 @@ STRCHR_SHIM()
 DEFINE_IFUNC_FOR(strchrnul) {
   if (arg->_hwcap2 & HWCAP2_MTE) {
     RETURN_FUNC(strchrnul_func_t, __strchrnul_aarch64_mte);
+  } else if (arg->_hwcap2 & HWCAP2_SVE2) {
+    RETURN_FUNC(strchrnul_func_t, __strchrnul_aarch64_sve2);
   } else {
     RETURN_FUNC(strchrnul_func_t, __strchrnul_aarch64);
   }
@@ -140,8 +149,11 @@ DEFINE_IFUNC_FOR(strchrnul) {
 STRCHRNUL_SHIM()
 
 DEFINE_IFUNC_FOR(strcmp) {
-  // TODO: enable the SVE version.
-  RETURN_FUNC(strcmp_func_t, __strcmp_aarch64);
+  if (arg->_hwcap2 & HWCAP2_SVE2) {
+    RETURN_FUNC(strcmp_func_t, __strcmp_aarch64_sve2);
+  } else {
+    RETURN_FUNC(strcmp_func_t, __strcmp_aarch64);
+  }
 }
 STRCMP_SHIM()
 
@@ -154,6 +166,8 @@ STRCPY_SHIM()
 DEFINE_IFUNC_FOR(strlen) {
   if (arg->_hwcap2 & HWCAP2_MTE) {
     RETURN_FUNC(strlen_func_t, __strlen_aarch64_mte);
+  } else if (arg->_hwcap2 & HWCAP2_SVE2) {
+    RETURN_FUNC(strlen_func_t, __strlen_aarch64_sve2);
   } else {
     RETURN_FUNC(strlen_func_t, __strlen_aarch64);
   }
