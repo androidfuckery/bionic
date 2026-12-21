@@ -149,7 +149,12 @@ DEFINE_IFUNC_FOR(strchrnul) {
 STRCHRNUL_SHIM()
 
 DEFINE_IFUNC_FOR(strcmp) {
-  if (arg->_hwcap2 & HWCAP2_SVE2) {
+  /*
+  * sometimes segfaults on Dimensity 9300 (MT6989)
+  * suspected lack of MTE compatibility
+  * assuming the routine itself is fine
+  */  
+  if (arg->_hwcap2 & HWCAP2_SVE2 && !(arg->_hwcap2 & HWCAP2_MTE)) {
     RETURN_FUNC(strcmp_func_t, __strcmp_aarch64_sve2);
   } else {
     RETURN_FUNC(strcmp_func_t, __strcmp_aarch64);
